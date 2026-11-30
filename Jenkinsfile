@@ -20,7 +20,9 @@ pipeline {
                         if (!(params.SOURCE_COMMIT ==~ /[a-f0-9]{40}/)) {
                             error('SOURCE_COMMIT must be a full Git SHA.')
                         }
-                        sh 'git checkout "$SOURCE_COMMIT"'
+                        withEnv(["TESTED_SOURCE_COMMIT=${params.SOURCE_COMMIT}"]) {
+                            sh 'git checkout "$TESTED_SOURCE_COMMIT"'
+                        }
                     }
                     if (!(params.DOCKER_USER ==~ /[a-z0-9][a-z0-9_-]*/)) {
                         error('Set DOCKER_USER to your Docker Hub username.')
