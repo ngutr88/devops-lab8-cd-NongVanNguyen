@@ -11,11 +11,11 @@ docker build -t devops-lab8-app:1.0 .
 docker build -f Dockerfile.fat -t devops-lab8-app:fat .
 docker compose up -d --build --wait
 docker compose ps
-Invoke-RestMethod http://localhost:8088/
-Invoke-RestMethod http://localhost:8088/health
+Invoke-RestMethod http://localhost:18080/
+Invoke-RestMethod http://localhost:18080/health
 ```
 
-App truc tiep: http://localhost:3000. Nginx: http://localhost:8088. Redis chi mo trong mang Compose.
+App truc tiep: http://localhost:3000. Nginx: http://localhost:18080. Redis chi mo trong mang Compose.
 Theo dung sample cua de, app chua doc/ghi Redis; Redis duoc kiem tra rieng bang `redis-cli ping`.
 
 ## CI va CD

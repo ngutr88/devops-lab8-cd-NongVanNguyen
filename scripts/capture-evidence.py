@@ -39,7 +39,7 @@ with sync_playwright() as p:
     page.goto('http://localhost:8080/job/DevOps-Lab8-CD-Pipeline/lastSuccessfulBuild/console', wait_until='networkidle')
     page.screenshot(path=str(shots / '05b-jenkins-console.png'), full_page=True)
     responses = {}
-    for url in ['http://localhost:8088/', 'http://localhost:8088/health', 'http://localhost:3002/', 'http://localhost:3002/health']:
+    for url in ['http://localhost:18080/', 'http://localhost:18080/health', 'http://localhost:3002/', 'http://localhost:3002/health']:
         responses[url] = json.load(urllib.request.urlopen(url))
     text = json.dumps(responses, indent=2)
     (root / 'evidence/06-verify-deploy.json').write_text(text)
