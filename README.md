@@ -16,6 +16,7 @@ Invoke-RestMethod http://localhost:18080/health
 ```
 
 App truc tiep: http://localhost:3000. Nginx: http://localhost:18080. Redis chi mo trong mang Compose.
+Cong 80 dang duoc XAMPP su dung, 8088 bi dich vu Windows chiem; chon 18080 da kiem tra trong.
 Theo dung sample cua de, app chua doc/ghi Redis; Redis duoc kiem tra rieng bang `redis-cli ping`.
 
 ## CI va CD

@@ -38,6 +38,8 @@ with sync_playwright() as p:
     page.screenshot(path=str(shots / '05-jenkins-cd-pipeline.png'), full_page=True)
     page.goto('http://localhost:8080/job/DevOps-Lab8-CD-Pipeline/lastSuccessfulBuild/console', wait_until='networkidle')
     page.screenshot(path=str(shots / '05b-jenkins-console.png'), full_page=True)
+    page.goto('http://localhost:8080/job/DevOps-Lab8-CI-CD-Pipeline/', wait_until='networkidle')
+    page.screenshot(path=str(shots / '08-ci-cd-bonus.png'), full_page=True)
     responses = {}
     for url in ['http://localhost:18080/', 'http://localhost:18080/health', 'http://localhost:3002/', 'http://localhost:3002/health']:
         responses[url] = json.load(urllib.request.urlopen(url))
