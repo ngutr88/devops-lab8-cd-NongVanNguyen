@@ -3,6 +3,7 @@ pipeline {
     options { skipDefaultCheckout(true); disableConcurrentBuilds(); timestamps() }
     parameters {
         string(name: 'DOCKER_USER', defaultValue: 'nguyen263', description: 'Docker Hub username')
+        string(name: 'SOURCE_COMMIT', defaultValue: '', description: 'Optional exact commit tested by CI')
     }
     environment {
         DOCKER_IMAGE = "${params.DOCKER_USER}/devops-lab8-app"
@@ -15,6 +16,12 @@ pipeline {
             steps {
                 checkout scm
                 script {
+                    if (params.SOURCE_COMMIT) {
+                        if (!(params.SOURCE_COMMIT ==~ /[a-f0-9]{40}/)) {
+                            error('SOURCE_COMMIT must be a full Git SHA.')
+                        }
+                        sh 'git checkout "$SOURCE_COMMIT"'
+                    }
                     if (!(params.DOCKER_USER ==~ /[a-z0-9][a-z0-9_-]*/)) {
                         error('Set DOCKER_USER to your Docker Hub username.')
                     }

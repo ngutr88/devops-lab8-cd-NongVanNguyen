@@ -5,6 +5,7 @@ pipeline {
         stage('CI: Build and Test') {
             agent { label 'lab8-docker' }
             steps {
+                script { env.TESTED_COMMIT = sh(script: 'git rev-parse HEAD', returnStdout: true).trim() }
                 sh '''
                     docker build --target builder -t lab8-ci:$BUILD_NUMBER .
                     cid=$(docker create lab8-ci:$BUILD_NUMBER sh -c 'node --check server.js && npm test')
@@ -19,7 +20,8 @@ pipeline {
         stage('CD: Release') {
             steps {
                 build job: 'DevOps-Lab8-CD-Pipeline', wait: true, propagate: true,
-                    parameters: [string(name: 'DOCKER_USER', value: 'nguyen263')]
+                    parameters: [string(name: 'DOCKER_USER', value: 'nguyen263'),
+                                 string(name: 'SOURCE_COMMIT', value: env.TESTED_COMMIT)]
             }
         }
     }
