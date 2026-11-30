@@ -1,0 +1,9 @@
+{
+  "name": "devops-lab8-app",
+  "version": "2.0.0",
+  "private": true,
+  "description": "DevOps Lab 8 - CD Pipeline Demo",
+  "main": "server.js",
+  "scripts": { "start": "node server.js", "test": "node --test" },
+  "dependencies": { "express": "^4.21.0" }
+}
