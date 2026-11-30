@@ -1,0 +1,26 @@
+pipeline {
+    agent none
+    options { disableConcurrentBuilds(); timestamps() }
+    stages {
+        stage('CI: Build and Test') {
+            agent { label 'lab8-docker' }
+            steps {
+                sh '''
+                    docker build --target builder -t lab8-ci:$BUILD_NUMBER .
+                    cid=$(docker create lab8-ci:$BUILD_NUMBER sh -c 'node --check server.js && npm test')
+                    trap 'docker rm -f "$cid" >/dev/null' EXIT
+                    docker cp app/. "$cid:/app/"
+                    docker start -a "$cid"
+                    test "$(docker inspect --format '{{.State.ExitCode}}' "$cid")" = 0
+                '''
+            }
+            post { always { deleteDir() } }
+        }
+        stage('CD: Release') {
+            steps {
+                build job: 'DevOps-Lab8-CD-Pipeline', wait: true, propagate: true,
+                    parameters: [string(name: 'DOCKER_USER', value: 'nguyen263')]
+            }
+        }
+    }
+}
